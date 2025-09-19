@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeHub Learn - GitHub HTML & JavaScript Exercises</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #24292e, #2d333b);
+            color: #f6f8fa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #444d56;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 32px;
+            color: #3fb950;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #3fb950, #2ea043);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(36, 41, 46, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid #444d56;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #3fb950;
+        }
+        
+        .score {
+            background: #2ea043;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            background: rgba(36, 41, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #444d56;
+            height: fit-content;
+        }
+        
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444d56;
+            color: #3fb950;
+        }
+        
+        .topic {
+            background: rgba(45, 51, 59, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .topic:hover {
+            border-color: #3fb950;
+            transform: translateY(-2px);
+        }
+        
+        .topic.active {
+            border-color: #3fb950;
+            background: rgba(63, 185, 80, 0.15);
+        }
+        
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topic-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .topic-progress {
+            width: 100%;
+            height: 8px;
+            background: #444d56;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3fb950, #2ea043);
+            border-radius: 4px;
+        }
+        
+        .exercise-container {
+            background: rgba(36, 41, 46, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #444d56;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .exercise-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .exercise-difficulty {
+            background: #3fb950;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .exercise-content {
+            background: rgba(45, 51, 59, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .code-editor {
+            background: #1e2227;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid #444d56;
+        }
+        
+        .editor-header {
+            background: #24292e;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444d56;
+        }
+        
+        .editor-actions button {
+            background: #2ea043;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .editor-actions button:hover {
+            background: #3fb950;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            background: #1e2227;
+            color: #f6f8fa;
+            border: none;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            resize: vertical;
+            outline: none;
+        }
+        
+        .exercise-feedback {
+            background: rgba(45, 51, 59, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            color: #3fb950;
+            border-left: 4px solid #3fb950;
+            padding-left: 15px;
+        }
+        
+        .feedback.incorrect {
+            color: #f85149;
+            border-left: 4px solid #f85149;
+            padding-left: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #3fb950;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2ea043;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #f6f8fa;
+            border: 1px solid #444d56;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(68, 77, 86, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .hint-container {
+            margin-top: 20px;
+            background: rgba(45, 51, 59, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            display: none;
+        }
+        
+        .hint-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #f85149;
+            cursor: pointer;
+        }
+        
+        .hint-content {
+            color: #c9d1d9;
+            line-height: 1.6;
+            padding-top: 15px;
+            border-top: 1px solid #444d56;
+        }
+        
+        .achievements {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .badge {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3fb950, #2ea043);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid #444d56;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-github"></i>
+                <h1>CodeHub Learn</h1>
+            </div>
+            <div class="user-info">
+                <img src="https://avatars.githubusercontent.com/u/1?v=4" alt="User Avatar">
+                <div class="username">githublearner</div>
+                <div class="score">245 XP</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>HTML & JavaScript Topics</h2>
+                
+                <div class="topic active">
+                    <div class="topic-header">
+                        <div class="topic-title">GitHub Pages Setup</div>
+                        <div class="topic-status">3/5</div>
+                    </div>
+                    <div class="topic-progress">
+                        <div class="progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+                
+                <div class="topic">
+                    <div class="topic-header">
+                        <div class="topic-title">HTML Structure</div>
+                        <div class="topic-status">2/5</div>
+                    </div>
+                    <div class="topic-progress">
+                        <div class="progress-bar" style="width: 40%"></div>
+                    </div>
+                </div>
+                
+                <div class="topic">
+                    <div class="topic-header">
+                        <div class="topic-title">CSS Styling</div>
+                        <div class="topic-status">1/5</div>
+                    </div>
+                    <div class="topic-progress">
+                        <div class="progress-bar" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <div class="topic">
+                    <div class="topic-header">
+                        <div class="topic-title">JavaScript Basics</div>
+                        <div class="topic-status">0/5</div>
+                    </div>
+                    <div class="topic-progress">
+                        <div class="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="topic">
+                    <div class="topic-header">
+                        <div class="topic-title">GitHub API</div>
+                        <div class="topic-status">0/5</div>
+                    </div>
+                    <div class="topic-progress">
+                        <div class="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <div class="exercise-title">Create a GitHub Repository</div>
+                    <div class="exercise-difficulty">Beginner</div>
+                </div>
+                
+                <div class="exercise-content">
+                    <p>In this exercise, you'll learn how to create a new repository on GitHub. Repositories are where you store your code, and they include all the files and revision history for your project.</p>
+                    <br>
+                    <p>Complete the code below to simulate creating a GitHub repository with the given name and description.</p>
+                </div>
+                
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <div class="editor-title">script.js</div>
+                        <div class="editor-actions">
+                            <button id="run-btn">Run Code</button>
+                        </div>
+                    </div>
+                    <textarea id="code-input">function createRepo(name, description) {
+    // Create a repository object with name and description
+    // Add a property 'stars' with value 0
+    // Return the repository object
+    
+    // Your code here
+    return {
+        name: name,
+        description: description,
+        stars: 0
+    };
+}
+
+// Test your function
+const repo = createRepo("My Project", "A new repository for my project");
+console.log(repo);</textarea>
+                </div>
+                
+                <div class="exercise-feedback" id="feedback">
+                    <div class="feedback correct">
+                        <h3><i class="fas fa-check-circle"></i> Correct!</h3>
+                        <p>Great job! You've successfully created a repository object with the correct properties.</p>
+                    </div>
+                    <!--
+                    <div class="feedback incorrect">
+                        <h3><i class="fas fa-times-circle"></i> Incorrect</h3>
+                        <p>Your function doesn't return the expected output. Make sure to include both name and description properties.</p>
+                    </div>
+                    -->
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="submit-btn">Submit Answer</button>
+                    <button class="btn btn-secondary" id="hint-btn">Show Hint</button>
+                    <button class="btn btn-secondary" id="next-btn">Next Exercise</button>
+                </div>
+                
+                <div class="hint-container" id="hint-container">
+                    <div class="hint-header" id="hint-toggle">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Hint</h3>
+                    </div>
+                    <div class="hint-content">
+                        <p>Remember that in JavaScript, you can create an object with properties using curly braces {}. For example:</p>
+                        <pre>{
+    propertyName: value,
+    anotherProperty: anotherValue
+}</pre>
+                        <p>Make sure to include all the required properties: name, description, and stars.</p>
+                    </div>
+                </div>
+                
+                <div class="achievements">
+                    <div class="badge">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeInput = document.getElementById('code-input');
+            const runBtn = document.getElementById('run-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const hintBtn = document.getElementById('hint-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const feedback = document.getElementById('feedback');
+            const hintContainer = document.getElementById('hint-container');
+            const hintToggle = document.getElementById('hint-toggle');
+            
+            // Run code button
+            runBtn.addEventListener('click', function() {
+                try {
+                    // Clear console
+                    console.clear();
+                    
+                    // Get the code from textarea
+                    const code = codeInput.value;
+                    
+                    // Evaluate the code
+                    eval(code);
+                } catch (error) {
+                    console.error('Error running code:', error);
+                }
+            });
+            
+            // Submit answer button
+            submitBtn.addEventListener('click', function() {
+                try {
+                    // Get the code from textarea
+                    const code = codeInput.value;
+                    
+                    // Test the code
+                    eval(code);
+                    
+                    // Check if the function works correctly
+                    const testRepo = createRepo("Test", "Test repository");
+                    
+                    if (testRepo && testRepo.name === "Test" && 
+                        testRepo.description === "Test repository" && 
+                        testRepo.stars === 0) {
+                        // Correct answer
+                        feedback.innerHTML = `
+                            <div class="feedback correct">
+                                <h3><i class="fas fa-check-circle"></i> Correct!</h3>
+                                <p>Great job! You've successfully created a repository object with the correct properties.</p>
+                            </div>
+                        `;
+                        feedback.style.display = 'block';
+                    } else {
+                        // Incorrect answer
+                        feedback.innerHTML = `
+                            <div class="feedback incorrect">
+                                <h3><i class="fas fa-times-circle"></i> Incorrect</h3>
+                                <p>Your function doesn't return the expected output. Make sure to include all required properties with correct values.</p>
+                            </div>
+                        `;
+                        feedback.style.display = 'block';
+                    }
+                } catch (error) {
+                    feedback.innerHTML = `
+                        <div class="feedback incorrect">
+                            <h3><i class="fas fa-times-circle"></i> Error</h3>
+                            <p>There's an error in your code: ${error.message}</p>
+                        </div>
+                    `;
+                    feedback.style.display = 'block';
+                }
+            });
+            
+            // Hint button
+            hintBtn.addEventListener('click', function() {
+                hintContainer.style.display = hintContainer.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Hint toggle
+            hintToggle.addEventListener('click', function() {
+                hintContainer.style.display = hintContainer.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Next exercise button
+            nextBtn.addEventListener('click', function() {
+                alert('Moving to the next exercise!');
+                // In a real application, this would load the next exercise
+            });
+            
+            // Topic selection
+            const topics = document.querySelectorAll('.topic');
+            topics.forEach(topic => {
+                topic.addEventListener('click', function() {
+                    topics.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
